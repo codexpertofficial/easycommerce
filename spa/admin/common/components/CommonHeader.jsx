@@ -181,9 +181,9 @@ const CommonHeader = ({
                             <div>
                                 <a
                                     href={`${EASYCOMMERCE.admin_url}?page=easycommerce`}
-                                    className="flex items-center cursor-pointer p-2 font-inter font-medium text-sm leading-5 text-ec-primary focus:shadow-none focus:text-ec-primary"
+                                    className="flex items-center cursor-pointer p-2 font-inter font-medium text-sm leading-5 text-ec-primary underline underline-offset-4 focus:shadow-none focus:text-ec-primary"
                                 >
-                                    {__('Get Pro', 'easycommerce')}
+                                    {__('Get Pro at 50% OFF', 'easycommerce')}
                                 </a>
                             </div>
                             <span>|</span>

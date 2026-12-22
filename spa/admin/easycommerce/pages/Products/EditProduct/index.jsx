@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { toast } from 'react-toastify';
 
@@ -18,9 +18,12 @@ import Organize from '../components/Organize';
 import Template from '../components/ProductTemplate';
 import ProductSettings from '../components/ProductSettings';
 import ProductStatus from '../components/ProductStatus';
+import SlotField from '../../../../common/components/SlotField';
 
 const EditProduct = ({ id, setBreadcrumbTitle }) => {
 	const [productData, setProductData] = useState(null);
+	// Values from add-on fields rendered in the sidebar slot.
+	const addonFields = useRef({});
 	const [globalAttributes, setGlobalAttributes] = useState([]);
 	const [currentStatus, setCurrentStatus] = useState('publish');
 	const [productTitle, setProductTitle] = useState('');
@@ -224,6 +227,7 @@ const EditProduct = ({ id, setBreadcrumbTitle }) => {
 		};
 
 		updatedProduct.variations = variations;
+		updatedProduct.addon_fields = addonFields.current;
 
 		updatedProduct.thumbnail = rawData.product_thumbnail;
 		updatedProduct.meta.gallery = JSON.parse(rawData.product_gallery || '[]');
@@ -407,6 +411,11 @@ const EditProduct = ({ id, setBreadcrumbTitle }) => {
 								<ProductSettings
 									productSlug={productData.slug}
 									prevData={productData.meta}
+								/>
+								<SlotField
+									name="easycommerce.product.editor.sidebar"
+									item={productData}
+									fillProps={{ onFieldChange: (key, value) => { addonFields.current[key] = value; } }}
 								/>
 							</div>
 						</div>

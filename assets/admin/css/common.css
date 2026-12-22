@@ -28,6 +28,19 @@
     transition: box-shadow .1s linear;
 }
 
+#adminmenu #toplevel_page_easycommerce .wp-submenu li a[href$="#/get-pro"] {
+	margin: 6px 4px 2px;
+	padding: 6px;
+	white-space: nowrap;
+	border-radius: 6px;
+	background: #f99d1d;
+	color: #121216;
+}
+
+#adminmenu #toplevel_page_easycommerce .wp-submenu li a[href$="#/get-pro"]:hover {
+	box-shadow: none;
+}
+
 #wp-admin-bar-easycommerce-migration {
 	  background: #ff8d30 !important;
 }

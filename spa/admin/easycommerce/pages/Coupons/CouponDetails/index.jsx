@@ -13,6 +13,7 @@ import Offers from "./elements/Offers";
 import Settings from "./elements/Settings";
 import FormSkeleton from "./elements/FormSkeleton";
 import Dropdown from "../../../../common/components/inputs/Dropdown";
+import SlotField from "../../../../common/components/SlotField";
 
 const CouponDetails = ({ id = null, setBreadcrumbTitle }) => {
     const [ currentStatus, setCurrentStatus ] = useState('active');
@@ -43,6 +44,13 @@ const CouponDetails = ({ id = null, setBreadcrumbTitle }) => {
         setCouponData(prevState => {
             return {...prevState, [key]: value};
         });
+    };
+
+    const handleAddonField = (key, value) => {
+        setCouponData(prevState => ({
+            ...prevState,
+            addon_fields: { ...prevState.addon_fields, [key]: value },
+        }));
     };
 
     const handleCouponRules = (key, value) => {
@@ -113,6 +121,7 @@ const CouponDetails = ({ id = null, setBreadcrumbTitle }) => {
             code: apiResponse.code || "",
             offer: apiResponse.offer || null,
             type: apiResponse.type || "percentage",
+            addon_fields: apiResponse.addon_fields || {},
             rules: {
                 products: [],
                 min_spend: "",
@@ -283,6 +292,11 @@ const CouponDetails = ({ id = null, setBreadcrumbTitle }) => {
                                 handleCouponData={handleCouponData}
                                 handleFreeProduct={handleFreeProduct}
                                 handleRemoveFreeProduct={handleRemoveFreeProduct}
+                            />
+                            <SlotField
+                                name="easycommerce.coupon.form.fields"
+                                item={couponData}
+                                fillProps={{ onFieldChange: handleAddonField }}
                             />
                         </div>
                         <Settings

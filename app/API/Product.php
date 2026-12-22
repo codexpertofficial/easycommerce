@@ -302,6 +302,15 @@ class Product extends API {
 			$this->response_error( __( 'Failed to update product.', 'easycommerce' ) );
 		}
 
+		/**
+		 * Fires after a product is updated.
+		 *
+		 * @param int             $product_id The product ID.
+		 * @param array           $args       The product arguments.
+		 * @param WP_REST_Request $request    The request object.
+		 */
+		do_action( 'easycommerce_after_update_product', $product->get_id(), $args, $request );
+
 		$product_data = array(
 			'id'    => $product->get_id(),
 			'title' => $product->get_title(),

@@ -45,3 +45,15 @@
     cursor: pointer;
     font-size: 14px;
 }
+
+/* Get Pro item in the plugin sidebar (React, and PHP on the settings screen) */
+.menu-title a[href$="#/get-pro"],
+.menu-title a[href$="#/get-pro"]:hover {
+    background: #f99d1d !important;
+    color: #121216 !important;
+    border-radius: 8px;
+    font-weight: 600;
+}
+.menu-title a[href$="#/get-pro"] img {
+    filter: brightness(0);
+}

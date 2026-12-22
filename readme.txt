@@ -5,7 +5,7 @@ Donate link: https://easycommerce.dev
 Tags: ecommerce, online store, ai ecommerce, store builder, digital downloads
 Requires at least: 6.0
 Tested up to: 7.1
-Stable tag: 1.53
+Stable tag: 1.54
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -341,6 +341,7 @@ The plugin contacts these third-party services, each only when its feature is us
 
 * **EasyCommerce AI** (my.easycommerce.dev) — powers all AI features; sends your prompt plus the product/order/conversation data needed to answer, authenticated by your connected account. Terms: https://easycommerce.dev/terms-of-service — Privacy: https://easycommerce.dev/privacy-policy
 * **EasyCommerce geo database** (cdn.easycommerce.dev) — downloads the country/state/city list for shipping, tax and address forms; no data is sent. Terms: https://easycommerce.dev/terms-of-service — Privacy: https://easycommerce.dev/privacy-policy
+* **ipapi.co** (ipapi.co) — looks up the store country to pre-fill the setup wizard; sends the IP address of the admin running the wizard. Terms: https://ipapi.co/terms/ — Privacy: https://ipapi.co/privacy/
 * **Stripe** (js.stripe.com) — loads Stripe.js at checkout and sends card, order and billing data to process the payment. Terms: https://stripe.com/legal — Privacy: https://stripe.com/privacy
 * **PayPal** (paypal.com) — loads the PayPal SDK at checkout and sends order data to process the payment. Terms: https://www.paypal.com/us/legalhub/useragreement-full — Privacy: https://www.paypal.com/us/legalhub/privacy-full
 * **Mollie** (js.mollie.com) — loads Mollie Components at checkout and sends payment data to process the payment. Terms: https://www.mollie.com/user-agreement — Privacy: https://www.mollie.com/privacy
@@ -513,6 +514,13 @@ Free community support via WordPress.org forums and the [Facebook Community](htt
 13. Integrations - built-in payment gateways (Stripe, PayPal, Square, Braintree, Mollie), CRM and marketing addons, WooCommerce & EDD migration, and more.
 
 == Changelog ==
+
+= 1.54 - 2026-12-22 =
+
+- [fix] Orders placed through the AI shopping assistant now reach your add-ons as soon as the order is created, instead of only after the payment link is paid
+- [imp] The Stripe sandbox webhook setting now links to the Stripe CLI guide
+- [docs] The readme now lists ipapi.co, which the setup wizard uses to detect your store country
+- [imp] The plugin download no longer includes a file that stores do not need
 
 = 1.53 - 2026-11-09 =
 
@@ -710,32 +718,6 @@ Free community support via WordPress.org forums and the [Facebook Community](htt
 - [add] Addons screen now has category filter tabs for quicker browsing, and the payment settings link straight to the Payments category
 - [fix] Removing a download file from a product variation now actually deletes it - removed files no longer reappear after saving
 - [ui] Redesigned the customer account dashboard with a modern look and a cleaner order details layout
-
-= 1.44 - 2026-07-11 =
-
-**🔒 Security**
-
-- [security] Square and Mollie payment amounts are now derived entirely from the server-side cart, preventing tampered checkout requests from altering the charged or recorded totals
-- [security] Braintree and Square now charge the order's locked total instead of a live-recomputed cart total at payment time
-- [security] AI Shopping Agent endpoint now requires a valid nonce or logged-in user, so unauthenticated requests can no longer consume AI credits
-
-**💳 Payments**
-
-- [fix] Added deterministic idempotency keys to Mollie and Square payments, preventing duplicate charges on webhook retries and double-submits
-- [fix] Payment no longer processes twice per checkout when a legacy standalone gateway addon (Stripe, PayPal, Square, Cash on Delivery) is active alongside the core gateway
-- [fix] Fixed a fatal error on the payment page when the Subscriptions addon is active
-
-**🛒 Checkout & Shipping**
-
-- [add] Shipping methods now show a loading overlay while rates are being fetched, and rates refresh only after all required address fields are filled
-- [fix] Simplified and fixed the billing-to-shipping address copying at checkout
-
-**🎨 Storefront & Admin**
-
-- [fix] Restored shop block styling and Tailwind classes in the block editor preview
-- [ui] Shop page filter bar now scrolls horizontally on narrow screens, with corrected filter dropdown positioning
-- [add] AI settings now show connection-aware Connectivity and Usage tabs, plus a "Connect AI" admin-bar shortcut when the store is disconnected
-- [fix] Success toaster now appears after connecting AI from the Settings page popup
 
 == Upgrade Notice ==
 

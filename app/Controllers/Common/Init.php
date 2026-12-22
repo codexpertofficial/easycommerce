@@ -46,6 +46,8 @@ class Init {
 		$this->action( 'admin_bar_menu', array( $this, 'add_ai_credits_admin_bar' ), 999 );
 		// admin_head only - the store-mode badge (the sole thing this styles) is wp-admin scoped.
 		$this->action( 'admin_head', array( $this, 'output_admin_bar_css' ) );
+		$this->action( 'admin_head', array( $this, 'output_get_pro_admin_bar_css' ) );
+		$this->action( 'wp_head', array( $this, 'output_get_pro_admin_bar_css' ) );
 
 		$this->action( 'easycommerce_create_product', array( $this, 'invalidate_cache' ) );
 		$this->action( 'easycommerce_update_product', array( $this, 'invalidate_cache' ) );
@@ -255,6 +257,18 @@ class Init {
 				'meta'  => array( 'class' => '!bg-ec-primary hover:!bg-ec-secondary' ),
 			)
 		);
+
+		if ( ! $licensed && ! $activated ) {
+			$crown = '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 7l4.5 4L12 4l4.5 7L21 7l-2 11H5z"/><rect x="5" y="19" width="14" height="2" rx="1"/></svg>';
+
+			$wp_admin_bar->add_node(
+				array(
+					'id'    => 'easycommerce-get-pro',
+					'title' => $crown . esc_html__( 'EasyCommerce Pro at 50% OFF', 'easycommerce' ),
+					'href'  => admin_url( 'admin.php?page=easycommerce#/get-pro' ),
+				)
+			);
+		}
 
 		$menus = array();
 
@@ -789,6 +803,35 @@ class Init {
 			#wpadminbar .quicklinks #wp-admin-bar-easycommerce-store-mode-badge a.ab-item:hover,
 			#wpadminbar .quicklinks #wp-admin-bar-easycommerce-store-mode-badge a.ab-item:focus {
 				color: #fff !important;
+			}
+		</style>
+		<?php
+	}
+
+	/**
+	 * Styles for the Get Pro button, which shows in the admin bar on both wp-admin and the front end.
+	 */
+	public function output_get_pro_admin_bar_css() {
+		if ( ! is_admin_bar_showing() || ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		?>
+		<style>
+			#wpadminbar #wp-admin-bar-easycommerce-get-pro > a.ab-item {
+				display: flex;
+				align-items: center;
+				gap: 6px;
+				margin-left: 4px;
+				padding: 0 12px;
+				background: #f99d1d;
+				color: #121216;
+				font-weight: 600;
+			}
+
+			#wpadminbar #wp-admin-bar-easycommerce-get-pro > a.ab-item:hover,
+			#wpadminbar #wp-admin-bar-easycommerce-get-pro > a.ab-item:focus {
+				background: #f08d05;
+				color: #121216;
 			}
 		</style>
 		<?php

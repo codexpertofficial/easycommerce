@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { __, sprintf } from '@wordpress/i18n';
 import { toast } from 'react-toastify';
 
@@ -17,6 +17,7 @@ import Organize from '../components/Organize';
 import Template from '../components/ProductTemplate';
 import ProductSettings from '../components/ProductSettings';
 import ProductStatus from '../components/ProductStatus';
+import SlotField from '../../../../common/components/SlotField';
 
 const AddProduct = () => {
 	const [productTitle, setProductTitle] = useState('');
@@ -25,6 +26,8 @@ const AddProduct = () => {
 	const [currentStatus, setCurrentStatus] = useState('draft');
 	// Stores the fetched attribute list from server
 	const [globalAttributes, setGlobalAttributes] = useState([]);
+	// Values from add-on fields rendered in the sidebar slot.
+	const addonFields = useRef({});
 
 	/**
 	 * Fetch attributes from the server on component mount
@@ -210,6 +213,7 @@ const AddProduct = () => {
 		}
 
 		productData.variations = variations;
+		productData.addon_fields = addonFields.current;
 
 		fetch(`${EASYCOMMERCE.rest_base}/products`, {
 			method: 'POST',
@@ -303,6 +307,10 @@ const AddProduct = () => {
 								<Organize />
 								<Template />
 								<ProductSettings productTitle={productTitle} productSlug={productSlug} />		
+								<SlotField
+									name="easycommerce.product.editor.sidebar"
+									fillProps={{ onFieldChange: (key, value) => { addonFields.current[key] = value; } }}
+								/>
 							</div>
 						</div>
 					</div>

@@ -30,6 +30,7 @@ jsconfig.json
 yarn.lock
 
 # Documentation and project files
+/feature-gap-audit.json
 /blocks/
 /docs/
 /spa/

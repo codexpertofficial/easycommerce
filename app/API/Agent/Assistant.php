@@ -462,6 +462,10 @@ class Assistant extends Agent {
 			return array( 'error' => 'Failed to create order.' );
 		}
 
+		// Agent orders skip the checkout route, so plugins need these hooks from here.
+		do_action( 'easycommerce_after_create_order', $order_id, $args, $customer_id );
+		do_action( 'easycommerce_after_order', $order_id, $args, 'pending' );
+
 		return array(
 			'success'     => true,
 			'order_id'    => $order_id,

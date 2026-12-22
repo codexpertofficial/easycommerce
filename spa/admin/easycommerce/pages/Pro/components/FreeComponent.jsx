@@ -1,9 +1,7 @@
 import React from 'react';
 import { __ } from '@wordpress/i18n';
-import { pricingUrl } from '../../../../common/promoUrl';
 
 // components
-import BfcmBanner from './BfcmBanner';
 import ContentGrid from './ContentGrid';
 import CompareTable from './CompareTable';
 import Reviews from './Reviews';
@@ -31,8 +29,6 @@ const proIcon = (
 const FreeComponent = () => {
 	return (
 		<div className="py-[32px]">
-			<BfcmBanner />
-
 			<div className="flex items-center justify-between">
 				<h1 className="capitalize text-5xl leading-[58px] font-medium text-ec-title">
 					{__('Free is perfect for starters', 'easycommerce')}
@@ -41,11 +37,11 @@ const FreeComponent = () => {
 
 				<div className="flex gap-4">
 					<a
-						href={pricingUrl('propage')}
+						href="https://easycommerce.dev/pricing?utm_source=inplugin&utm_medium=propage&utm_campaign=yes26"
 						target="_blank"
 						className="group flex items-center gap-2.5 h-[60px] px-8 text-ec-title text-base font-medium rounded-lg border border-[#F99D1D] bg-[#F99D1D]"
 					>
-						{proIcon} {__('Upgrade to PRO', 'easycommerce')}
+						{proIcon} {__('Upgrade at 50% OFF', 'easycommerce')}
 					</a>
 				</div>
 			</div>
@@ -74,11 +70,11 @@ const FreeComponent = () => {
 					{__('Enhance your experience with powerful features to increase performance and flexibility.', 'easycommerce')}
 				</p>
 				<a
-					href={pricingUrl('propage')}
+					href="https://easycommerce.dev/pricing?utm_source=inplugin&utm_medium=propage&utm_campaign=yes26"
 					target="_blank"
 					className="group mt-8 flex items-center w-max gap-2.5 h-[60px] px-8 text-ec-title text-base font-medium rounded-lg border border-[#F99D1D] bg-[#F99D1D] mx-auto"
 				>
-					{proIcon} {__('Upgrade Now', 'easycommerce')}
+					{proIcon} {__('Upgrade at 50% OFF', 'easycommerce')}
 				</a>
 			</div>
 		</div>

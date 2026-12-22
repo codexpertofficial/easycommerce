@@ -326,7 +326,7 @@ add_action(
 								'placeholder' => __( 'whsec_xxxx', 'easycommerce' ),
 								'description' => sprintf(
 								// translators: %s: Webhook URL.
-									__( 'For testing in sandbox mode, use Stripe CLI: <code>stripe listen --skip-verify --forward-to %s</code>. Copy the webhook signing secret shown in the CLI output here. The plugin handles webhook registration automatically.', 'easycommerce' ),
+									__( 'For testing in sandbox mode, use <a href="https://docs.stripe.com/stripe-cli" target="_blank">Stripe CLI</a>: <code>stripe listen --skip-verify --forward-to %s</code>. Copy the webhook signing secret shown in the CLI output here. The plugin handles webhook registration automatically.', 'easycommerce' ),
 									esc_url( easycommerce_stripe_get_webhook_url() )
 								),
 							),
